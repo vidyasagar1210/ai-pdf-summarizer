@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI PDF Summarizer — Upload any PDF and get an intelligent AI-powered summary in seconds. Supports short, detailed, bullet-point, and key-highlight modes." />
+  <title>AI PDF Summarizer — Intelligent Document Analysis</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>" />
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header class="app-header" role="banner">
+  <div class="container">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="AI PDF Summarizer Home">
+        <span class="logo-icon" aria-hidden="true">📄</span>
+        <span class="logo-text">PDF Summarizer</span>
+      </a>
+      <div class="header-actions">
+        <button id="themeToggle" class="theme-btn" title="Toggle dark/light mode" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<main class="main-content" role="main">
+  <div class="container">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="hero-badge">
+        <span>✨</span> AI-Powered
+      </div>
+      <h1 id="heroHeading">Summarize Any PDF<br />in Seconds</h1>
+      <p>Upload your document and let AI extract the key insights. Choose from four intelligent summary modes.</p>
+    </section>
+
+    <!-- Error Banner -->
+    <div id="errorBanner" class="error-banner" role="alert" aria-live="assertive">
+      <span aria-hidden="true">⚠️</span>
+      <span id="errorMessage">Something went wrong.</span>
+    </div>
+
+    <!-- ─── Upload Card ─── -->
+    <section class="card" aria-labelledby="uploadTitle">
+      <h2 class="card-title" id="uploadTitle">
+        <span aria-hidden="true">📁</span> Upload Document
+      </h2>
+
+      <!-- Drop Zone -->
+      <div
+        id="uploadZone"
+        class="upload-zone"
+        role="button"
+        tabindex="0"
+        aria-label="Upload PDF — drag and drop or click to browse"
+        aria-describedby="uploadHint"
+      >
+        <span class="upload-icon" aria-hidden="true">📂</span>
+        <h3>Drop your PDF here</h3>
+        <p id="uploadHint">or click to browse files — max 20 MB</p>
+        <label for="fileInput">
+          <button class="btn-browse" type="button" id="browseBtn" aria-hidden="true" tabindex="-1">
+            <span>📎</span> Browse File
+          </button>
+        </label>
+        <input
+          type="file"
+          id="fileInput"
+          accept=".pdf,application/pdf"
+          aria-label="Select PDF file"
+        />
+      </div>
+
+      <!-- File Preview -->
+      <div id="filePreview" class="file-preview" role="status" aria-label="Selected file">
+        <span class="file-icon" aria-hidden="true">📄</span>
+        <div class="file-info">
+          <div class="file-name" id="fileName">—</div>
+          <div class="file-size" id="fileSize">—</div>
+        </div>
+        <button id="removeFile" class="btn-remove" title="Remove file" aria-label="Remove selected file">✕</button>
+      </div>
+    </section>
+
+    <!-- ─── Summary Options ─── -->
+    <section class="card" aria-labelledby="optionsTitle">
+      <h2 class="card-title" id="optionsTitle">
+        <span aria-hidden="true">⚙️</span> Summary Type
+      </h2>
+
+      <div class="options-grid" role="radiogroup" aria-labelledby="optionsTitle">
+
+        <label class="option-label" for="opt-short">
+          <input type="radio" id="opt-short" name="summaryType" value="short" checked />
+          <span class="option-radio" aria-hidden="true"></span>
+          <div class="option-text">
+            <div class="opt-title">⚡ Short Summary</div>
+            <div class="opt-desc">~150 words · Quick overview</div>
+          </div>
+        </label>
+
+        <label class="option-label" for="opt-detailed">
+          <input type="radio" id="opt-detailed" name="summaryType" value="detailed" />
+          <span class="option-radio" aria-hidden="true"></span>
+          <div class="option-text">
+            <div class="opt-title">📖 Detailed Summary</div>
+            <div class="opt-desc">400–700 words · Full breakdown</div>
+          </div>
+        </label>
+
+        <label class="option-label" for="opt-bullets">
+          <input type="radio" id="opt-bullets" name="summaryType" value="bullets" />
+          <span class="option-radio" aria-hidden="true"></span>
+          <div class="option-text">
+            <div class="opt-title">📌 Bullet Points</div>
+            <div class="opt-desc">Key points only · Easy to scan</div>
+          </div>
+        </label>
+
+        <label class="option-label" for="opt-highlights">
+          <input type="radio" id="opt-highlights" name="summaryType" value="highlights" />
+          <span class="option-radio" aria-hidden="true"></span>
+          <div class="option-text">
+            <div class="opt-title">🔑 Key Highlights</div>
+            <div class="opt-desc">Critical insights · Maximum 10</div>
+          </div>
+        </label>
+
+      </div>
+    </section>
+
+    <!-- ─── Action Buttons ─── -->
+    <div class="card">
+      <div class="actions-row">
+        <button
+          id="generateBtn"
+          class="btn btn-primary"
+          disabled
+          aria-label="Generate summary"
+          title="Generate Summary (Ctrl+Enter)"
+        >
+          <span aria-hidden="true">🚀</span> Generate Summary
+        </button>
+        <button id="clearBtn" class="btn btn-ghost" aria-label="Clear everything">
+          <span aria-hidden="true">🗑️</span> Clear
+        </button>
+      </div>
+    </div>
+
+    <!-- ─── Loader ─── -->
+    <div id="loaderOverlay" class="card loader-overlay" role="status" aria-live="polite" aria-label="Generating summary">
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="loader-text">
+        Analysing document<span class="loader-dots"><span>.</span><span>.</span><span>.</span></span>
+      </div>
+    </div>
+
+    <!-- ─── Output Section ─── -->
+    <section id="outputSection" class="output-section" aria-labelledby="outputTitle" aria-live="polite">
+
+      <!-- Stats Bar -->
+      <div class="stats-bar" role="list" aria-label="Document statistics">
+        <div class="stat-item" role="listitem">
+          <span class="stat-value" id="statPages">—</span>
+          <span class="stat-label">Pages</span>
+        </div>
+        <div class="stat-item" role="listitem">
+          <span class="stat-value" id="statWords">—</span>
+          <span class="stat-label">Words</span>
+        </div>
+        <div class="stat-item" role="listitem">
+          <span class="stat-value" id="statChars">—</span>
+          <span class="stat-label">Characters</span>
+        </div>
+        <div class="stat-item" role="listitem">
+          <span class="stat-value" id="statReading">—</span>
+          <span class="stat-label">Read Time</span>
+        </div>
+      </div>
+
+      <!-- Summary Card -->
+      <div class="card">
+        <div class="summary-output-header">
+          <h2 class="card-title" id="outputTitle">
+            <span aria-hidden="true">✨</span> Summary
+          </h2>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="summary-type-badge" id="summaryTypeBadge">Short</span>
+            <div class="output-actions">
+              <button id="copyBtn" class="btn btn-ghost" aria-label="Copy summary to clipboard" title="Copy (Ctrl+Shift+C)">
+                <span aria-hidden="true">📋</span> Copy
+              </button>
+              <button id="downloadBtn" class="btn btn-success" aria-label="Download summary as TXT">
+                <span aria-hidden="true">⬇️</span> Download
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="summaryBody"
+          class="summary-body"
+          role="article"
+          aria-label="Generated summary"
+        ></div>
+
+        <div class="processing-meta">
+          <span aria-hidden="true">⏱️</span>
+          <span id="processingTime">Processed in —</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ─── History Section ─── -->
+    <section id="historySection" class="card history-section" aria-labelledby="historyTitle">
+      <div class="history-header">
+        <h2 class="card-title" id="historyTitle" style="margin-bottom:0;">
+          <span aria-hidden="true">🕐</span> Recent Summaries
+        </h2>
+        <button id="clearHistoryBtn" class="btn btn-ghost" style="padding:6px 14px;font-size:0.8rem;" aria-label="Clear history">
+          Clear All
+        </button>
+      </div>
+      <div id="historyList" class="history-list" role="list" aria-label="Summary history"></div>
+    </section>
+
+  </div><!-- /container -->
+</main>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="app-footer" role="contentinfo">
+  <div class="container">
+    <p>AI PDF Summarizer &mdash; Built with Flask &amp; Vanilla JS &nbsp;·&nbsp; <span id="currentYear"></span></p>
+  </div>
+</footer>
+
+<!-- Toast Container -->
+<div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

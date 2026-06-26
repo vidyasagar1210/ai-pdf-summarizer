@@ -1,0 +1,31 @@
+# Git ignore rules for AI PDF Summarizer
+
+# Environment secrets
+.env
+
+# Uploaded PDFs (processed in-memory; directory kept for structure)
+uploads/*
+!uploads/.gitkeep
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE / OS
+.vscode/
+.idea/
+*.DS_Store
+Thumbs.db
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
